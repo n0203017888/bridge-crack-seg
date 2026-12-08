@@ -1,0 +1,42 @@
+{
+ "model": "facebook/sam3",
+ "prompt": "thin dark line",
+ "mode": "tile",
+ "head": "inst",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.1,
+ "ft_val_tol_f1": {
+  "0.1": 0.1311,
+  "0.2": 0.0721,
+  "0.3": 0.0422,
+  "0.4": 0.0018,
+  "0.5": 0.0017,
+  "0.6": 0.0016,
+  "0.7": 0.0,
+  "0.8": 0.0,
+  "0.9": 0.0
+ },
+ "at_0_5": {
+  "iou": 0.0049,
+  "f1": 0.0098,
+  "prec": 0.0162,
+  "rec": 0.007,
+  "tol_f1": 0.0194,
+  "tol_prec": 0.0163,
+  "tol_rec": 0.0239,
+  "region_recall": 0.0215,
+  "false_regions_per_img": 3.093
+ },
+ "at_tuned": {
+  "iou": 0.0209,
+  "f1": 0.0409,
+  "prec": 0.0231,
+  "rec": 0.18,
+  "tol_f1": 0.0504,
+  "tol_prec": 0.0269,
+  "tol_rec": 0.4031,
+  "region_recall": 0.4592,
+  "false_regions_per_img": 52.1628
+ }
+}

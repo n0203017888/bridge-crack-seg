@@ -1,0 +1,147 @@
+﻿=== SA train  18:11:38
+System.Management.Automation.RemoteException
+{"epoch": 1, "loss": 0.6792118548353513, "sec": 205, "vram_gb": 11.8}
+{"epoch": 2, "loss": 0.5625204303860665, "sec": 202, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.6, "val_iou": 0.2145, "val_f1": 0.3532, "val_prec": 0.373, "val_rec": 0.3354, "val_tol_f1": 0.5095, "val_tol_prec": 0.6355, "val_tol_rec": 0.4252, "val_region_recall": 0.5052, "val_false_regions_per_img": 3.8824}
+{"epoch": 3, "loss": 0.48235911267499126, "sec": 196, "vram_gb": 11.8}
+{"epoch": 4, "loss": 0.4048970812559128, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.5, "val_iou": 0.1642, "val_f1": 0.2821, "val_prec": 0.2434, "val_rec": 0.3355, "val_tol_f1": 0.4246, "val_tol_prec": 0.4369, "val_tol_rec": 0.4129, "val_region_recall": 0.5464, "val_false_regions_per_img": 7.2941}
+{"epoch": 5, "loss": 0.35362372882664206, "sec": 197, "vram_gb": 11.8}
+{"epoch": 6, "loss": 0.33300574773301683, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.7, "val_iou": 0.243, "val_f1": 0.391, "val_prec": 0.3394, "val_rec": 0.4611, "val_tol_f1": 0.5864, "val_tol_prec": 0.6214, "val_tol_rec": 0.5551, "val_region_recall": 0.567, "val_false_regions_per_img": 3.0588}
+{"epoch": 7, "loss": 0.3065990296502908, "sec": 197, "vram_gb": 11.8}
+{"epoch": 8, "loss": 0.2775548411284884, "sec": 196, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.4, "val_iou": 0.2157, "val_f1": 0.3549, "val_prec": 0.2846, "val_rec": 0.4711, "val_tol_f1": 0.5756, "val_tol_prec": 0.6107, "val_tol_rec": 0.5443, "val_region_recall": 0.5361, "val_false_regions_per_img": 4.1765}
+{"epoch": 9, "loss": 0.2553741571183006, "sec": 197, "vram_gb": 11.8}
+{"epoch": 10, "loss": 0.2381360383083423, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.4, "val_iou": 0.2342, "val_f1": 0.3795, "val_prec": 0.3313, "val_rec": 0.4439, "val_tol_f1": 0.567, "val_tol_prec": 0.6187, "val_tol_rec": 0.5232, "val_region_recall": 0.4845, "val_false_regions_per_img": 3.2941}
+{"epoch": 11, "loss": 0.23187701951207904, "sec": 196, "vram_gb": 11.8}
+{"epoch": 12, "loss": 0.2178994042798877, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.6, "val_iou": 0.2322, "val_f1": 0.3768, "val_prec": 0.3831, "val_rec": 0.3707, "val_tol_f1": 0.5459, "val_tol_prec": 0.6949, "val_tol_rec": 0.4495, "val_region_recall": 0.4742, "val_false_regions_per_img": 2.7647}
+{"epoch": 13, "loss": 0.202782586949567, "sec": 196, "vram_gb": 11.8}
+{"epoch": 14, "loss": 0.20925391351183256, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.4, "val_iou": 0.2123, "val_f1": 0.3503, "val_prec": 0.3164, "val_rec": 0.3923, "val_tol_f1": 0.5379, "val_tol_prec": 0.6719, "val_tol_rec": 0.4485, "val_region_recall": 0.4639, "val_false_regions_per_img": 2.7059}
+{"epoch": 15, "loss": 0.18850129271547, "sec": 197, "vram_gb": 11.8}
+{"epoch": 16, "loss": 0.18198314394801854, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.4, "val_iou": 0.2103, "val_f1": 0.3475, "val_prec": 0.3137, "val_rec": 0.3896, "val_tol_f1": 0.5229, "val_tol_prec": 0.6408, "val_tol_rec": 0.4417, "val_region_recall": 0.4845, "val_false_regions_per_img": 2.8824}
+{"epoch": 17, "loss": 0.18430343374609948, "sec": 196, "vram_gb": 11.8}
+{"epoch": 18, "loss": 0.18153857215618094, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.3, "val_iou": 0.2091, "val_f1": 0.3459, "val_prec": 0.3012, "val_rec": 0.4062, "val_tol_f1": 0.5382, "val_tol_prec": 0.6504, "val_tol_rec": 0.4591, "val_region_recall": 0.5361, "val_false_regions_per_img": 3.1765}
+{"epoch": 19, "loss": 0.18675553792510377, "sec": 196, "vram_gb": 11.8}
+{"epoch": 20, "loss": 0.18624557019521792, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.5, "val_iou": 0.222, "val_f1": 0.3634, "val_prec": 0.3555, "val_rec": 0.3716, "val_tol_f1": 0.535, "val_tol_prec": 0.7376, "val_tol_rec": 0.4197, "val_region_recall": 0.433, "val_false_regions_per_img": 1.8824}
+=== SA test  19:24:17
+System.Management.Automation.RemoteException
+{
+ "ckpt": "runs\\sam3_own\\best.pt",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.7,
+ "at_0_5": {
+  "iou": 0.2194,
+  "f1": 0.3598,
+  "prec": 0.3842,
+  "rec": 0.3383,
+  "tol_f1": 0.5185,
+  "tol_prec": 0.4465,
+  "tol_rec": 0.6181,
+  "region_recall": 0.7725,
+  "false_regions_per_img": 4.9535
+ },
+ "at_tuned": {
+  "iou": 0.21,
+  "f1": 0.3471,
+  "prec": 0.4141,
+  "rec": 0.2988,
+  "tol_f1": 0.5205,
+  "tol_prec": 0.4736,
+  "tol_rec": 0.5777,
+  "region_recall": 0.7382,
+  "false_regions_per_img": 4.3023
+ }
+}
+=== SB train  19:28:27
+System.Management.Automation.RemoteException
+{"epoch": 1, "loss": 0.48789432257842663, "sec": 994, "vram_gb": 11.8}
+{"epoch": 2, "loss": 0.4154517696259233, "sec": 983, "vram_gb": 11.8, "val_sec": 104, "val_thr": 0.1, "val_iou": 0.3966, "val_f1": 0.568, "val_prec": 0.6342, "val_rec": 0.5143, "val_tol_f1": 0.6947, "val_tol_prec": 0.7989, "val_tol_rec": 0.6146, "val_region_recall": 0.6916, "val_false_regions_per_img": 0.91}
+{"epoch": 3, "loss": 0.400050027450566, "sec": 983, "vram_gb": 11.8}
+{"epoch": 4, "loss": 0.388697215057017, "sec": 983, "vram_gb": 11.8, "val_sec": 103, "val_thr": 0.1, "val_iou": 0.4298, "val_f1": 0.6012, "val_prec": 0.5949, "val_rec": 0.6077, "val_tol_f1": 0.7351, "val_tol_prec": 0.7445, "val_tol_rec": 0.7261, "val_region_recall": 0.7757, "val_false_regions_per_img": 1.12}
+{"epoch": 5, "loss": 0.3609460707710629, "sec": 983, "vram_gb": 11.8}
+{"epoch": 6, "loss": 0.36307499902076473, "sec": 983, "vram_gb": 11.8, "val_sec": 104, "val_thr": 0.4, "val_iou": 0.4203, "val_f1": 0.5919, "val_prec": 0.6146, "val_rec": 0.5708, "val_tol_f1": 0.7214, "val_tol_prec": 0.7643, "val_tol_rec": 0.6831, "val_region_recall": 0.7664, "val_false_regions_per_img": 1.15}
+{"epoch": 7, "loss": 0.3475588062290917, "sec": 983, "vram_gb": 11.8}
+{"epoch": 8, "loss": 0.32588770559981156, "sec": 983, "vram_gb": 11.8, "val_sec": 104, "val_thr": 0.5, "val_iou": 0.4157, "val_f1": 0.5872, "val_prec": 0.6996, "val_rec": 0.5059, "val_tol_f1": 0.7193, "val_tol_prec": 0.8175, "val_tol_rec": 0.6422, "val_region_recall": 0.7009, "val_false_regions_per_img": 0.75}
+{"epoch": 9, "loss": 0.32811326079933983, "sec": 983, "vram_gb": 11.8}
+{"epoch": 10, "loss": 0.337692922009485, "sec": 983, "vram_gb": 11.8, "val_sec": 103, "val_thr": 0.3, "val_iou": 0.4256, "val_f1": 0.5971, "val_prec": 0.6233, "val_rec": 0.573, "val_tol_f1": 0.7212, "val_tol_prec": 0.7798, "val_tol_rec": 0.6708, "val_region_recall": 0.7383, "val_false_regions_per_img": 0.88}
+=== SB test  22:21:17
+System.Management.Automation.RemoteException
+{
+ "ckpt": "runs\\sam3_dacl\\best.pt",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.7,
+ "at_0_5": {
+  "iou": 0.2605,
+  "f1": 0.4133,
+  "prec": 0.4717,
+  "rec": 0.3678,
+  "tol_f1": 0.5938,
+  "tol_prec": 0.6098,
+  "tol_rec": 0.5786,
+  "region_recall": 0.6052,
+  "false_regions_per_img": 2.6395
+ },
+ "at_tuned": {
+  "iou": 0.2484,
+  "f1": 0.398,
+  "prec": 0.507,
+  "rec": 0.3275,
+  "tol_f1": 0.588,
+  "tol_prec": 0.64,
+  "tol_rec": 0.5438,
+  "region_recall": 0.588,
+  "false_regions_per_img": 2.2093
+ }
+}
+=== SC train  22:25:24
+System.Management.Automation.RemoteException
+{"epoch": 1, "loss": 0.653824373036623, "sec": 200, "vram_gb": 11.8}
+{"epoch": 2, "loss": 0.5474138948321342, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.8, "val_iou": 0.2451, "val_f1": 0.3937, "val_prec": 0.3105, "val_rec": 0.5378, "val_tol_f1": 0.6127, "val_tol_prec": 0.6057, "val_tol_rec": 0.6197, "val_region_recall": 0.5979, "val_false_regions_per_img": 4.8824}
+{"epoch": 3, "loss": 0.5001138377934694, "sec": 197, "vram_gb": 11.8}
+{"epoch": 4, "loss": 0.4605243466794491, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.9, "val_iou": 0.2572, "val_f1": 0.4092, "val_prec": 0.3613, "val_rec": 0.4717, "val_tol_f1": 0.6178, "val_tol_prec": 0.6682, "val_tol_rec": 0.5744, "val_region_recall": 0.5876, "val_false_regions_per_img": 5.5294}
+{"epoch": 5, "loss": 0.42814528476446867, "sec": 197, "vram_gb": 11.8}
+{"epoch": 6, "loss": 0.3950078958272934, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.9, "val_iou": 0.2411, "val_f1": 0.3885, "val_prec": 0.3159, "val_rec": 0.5044, "val_tol_f1": 0.5974, "val_tol_prec": 0.6048, "val_tol_rec": 0.5902, "val_region_recall": 0.5567, "val_false_regions_per_img": 5.1765}
+{"epoch": 7, "loss": 0.36938437876602015, "sec": 197, "vram_gb": 11.8}
+{"epoch": 8, "loss": 0.35486334942281245, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.9, "val_iou": 0.2467, "val_f1": 0.3958, "val_prec": 0.3658, "val_rec": 0.4311, "val_tol_f1": 0.6057, "val_tol_prec": 0.7099, "val_tol_rec": 0.5282, "val_region_recall": 0.5155, "val_false_regions_per_img": 3.8824}
+{"epoch": 9, "loss": 0.3179294201234976, "sec": 197, "vram_gb": 11.8}
+{"epoch": 10, "loss": 0.3069459081441164, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.4, "val_iou": 0.2243, "val_f1": 0.3665, "val_prec": 0.2843, "val_rec": 0.5155, "val_tol_f1": 0.5906, "val_tol_prec": 0.5691, "val_tol_rec": 0.6137, "val_region_recall": 0.5876, "val_false_regions_per_img": 5.6471}
+{"epoch": 11, "loss": 0.3113256434025243, "sec": 196, "vram_gb": 11.8}
+{"epoch": 12, "loss": 0.29298692554235456, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.8, "val_iou": 0.2328, "val_f1": 0.3777, "val_prec": 0.3403, "val_rec": 0.4244, "val_tol_f1": 0.5726, "val_tol_prec": 0.6356, "val_tol_rec": 0.5209, "val_region_recall": 0.5258, "val_false_regions_per_img": 3.8824}
+{"epoch": 13, "loss": 0.29019591454416516, "sec": 196, "vram_gb": 11.8}
+{"epoch": 14, "loss": 0.2883361432577173, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.8, "val_iou": 0.2528, "val_f1": 0.4036, "val_prec": 0.3861, "val_rec": 0.4227, "val_tol_f1": 0.6012, "val_tol_prec": 0.7042, "val_tol_rec": 0.5245, "val_region_recall": 0.5258, "val_false_regions_per_img": 3.8235}
+{"epoch": 15, "loss": 0.2750846386079987, "sec": 197, "vram_gb": 11.8}
+{"epoch": 16, "loss": 0.26945242236057915, "sec": 197, "vram_gb": 11.8, "val_sec": 41, "val_thr": 0.5, "val_iou": 0.2376, "val_f1": 0.3839, "val_prec": 0.3437, "val_rec": 0.4348, "val_tol_f1": 0.5867, "val_tol_prec": 0.6417, "val_tol_rec": 0.5403, "val_region_recall": 0.5464, "val_false_regions_per_img": 3.9412}
+{"epoch": 17, "loss": 0.2749300074080626, "sec": 197, "vram_gb": 11.8}
+{"epoch": 18, "loss": 0.28235710187504687, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.6, "val_iou": 0.2415, "val_f1": 0.3891, "val_prec": 0.3488, "val_rec": 0.4399, "val_tol_f1": 0.594, "val_tol_prec": 0.6626, "val_tol_rec": 0.5384, "val_region_recall": 0.5567, "val_false_regions_per_img": 3.7059}
+{"epoch": 19, "loss": 0.2770023927340905, "sec": 197, "vram_gb": 11.8}
+{"epoch": 20, "loss": 0.27298222489655016, "sec": 197, "vram_gb": 11.8, "val_sec": 40, "val_thr": 0.5, "val_iou": 0.239, "val_f1": 0.3858, "val_prec": 0.3351, "val_rec": 0.4544, "val_tol_f1": 0.5964, "val_tol_prec": 0.643, "val_tol_rec": 0.5561, "val_region_recall": 0.567, "val_false_regions_per_img": 4.2353}
+=== SC test  23:37:56
+System.Management.Automation.RemoteException
+{
+ "ckpt": "runs\\sam3_dacl_ft\\best.pt",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.9,
+ "at_0_5": {
+  "iou": 0.2431,
+  "f1": 0.3911,
+  "prec": 0.3704,
+  "rec": 0.4144,
+  "tol_f1": 0.5428,
+  "tol_prec": 0.4368,
+  "tol_rec": 0.7166,
+  "region_recall": 0.8884,
+  "false_regions_per_img": 8.4651
+ },
+ "at_tuned": {
+  "iou": 0.23,
+  "f1": 0.374,
+  "prec": 0.4695,
+  "rec": 0.3108,
+  "tol_f1": 0.5733,
+  "tol_prec": 0.5258,
+  "tol_rec": 0.6304,
+  "region_recall": 0.8283,
+  "false_regions_per_img": 6.1279
+ }
+}
+=== ALL DONE  23:42:05

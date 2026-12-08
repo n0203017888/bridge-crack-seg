@@ -1,0 +1,14 @@
+# Python 3.11. Install in two steps (see README.md):
+#   1) PyTorch from the PyTorch index, the CUDA build that matches the NVIDIA driver, e.g. for driver >= 530:
+#        pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121 --extra-index-url https://pypi.org/simple
+#   2) pip install -r requirements.txt
+# torch 2.5.1 because the server runs Ubuntu 18.04 (glibc 2.27) and torch 2.6+ Linux wheels need glibc 2.28.
+# Checked: torch 2.5.1 gives the same predictions as torch 2.11 used in training (max probability difference 3e-6).
+torch==2.5.1
+torchvision==0.20.1
+timm==1.0.28
+transformers==5.15.0
+scipy==1.17.1
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+pillow==12.3.0

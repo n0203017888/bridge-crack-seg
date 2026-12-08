@@ -1,0 +1,28 @@
+{
+ "ckpt": "runs\\dacl\\best.pt",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.9,
+ "at_0_5": {
+  "iou": 0.2411,
+  "f1": 0.3886,
+  "prec": 0.4805,
+  "rec": 0.3261,
+  "tol_f1": 0.5698,
+  "tol_prec": 0.61,
+  "tol_rec": 0.5345,
+  "region_recall": 0.5622,
+  "false_regions_per_img": 2.1512
+ },
+ "at_tuned": {
+  "iou": 0.1967,
+  "f1": 0.3288,
+  "prec": 0.5661,
+  "rec": 0.2317,
+  "tol_f1": 0.5386,
+  "tol_prec": 0.6815,
+  "tol_rec": 0.4453,
+  "region_recall": 0.4764,
+  "false_regions_per_img": 1.686
+ }
+}

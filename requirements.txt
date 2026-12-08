@@ -1,0 +1,17 @@
+# 訓練 / 評估環境(Windows 11, Python 3.11, RTX 5090, CUDA 12.8)
+# PyTorch 先依 CUDA 版本另外安裝:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# 再安裝其餘套件:
+#   pip install -r requirements.txt
+# 部署(推論)用的套件另見 deploy/requirements.txt
+timm==1.0.28
+transformers==5.15.0
+huggingface_hub==1.27.0
+accelerate==1.14.0
+safetensors==0.8.0
+numpy==2.4.6
+scipy==1.17.1
+opencv-python==5.0.0.93
+pillow==12.3.0
+matplotlib==3.11.1
+# nnU-Net 實驗(src/nnunet_*.py)使用獨立的虛擬環境 .venv_nnunet(pip install nnunetv2)

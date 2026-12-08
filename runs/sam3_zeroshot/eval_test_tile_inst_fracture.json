@@ -1,0 +1,42 @@
+{
+ "model": "facebook/sam3",
+ "prompt": "fracture",
+ "mode": "tile",
+ "head": "inst",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.1,
+ "ft_val_tol_f1": {
+  "0.1": 0.0,
+  "0.2": 0.0,
+  "0.3": 0.0,
+  "0.4": 0.0,
+  "0.5": 0.0,
+  "0.6": 0.0,
+  "0.7": 0.0,
+  "0.8": 0.0,
+  "0.9": 0.0
+ },
+ "at_0_5": {
+  "iou": 0.0,
+  "f1": 0.0,
+  "prec": 0.0,
+  "rec": 0.0,
+  "tol_f1": 0.0,
+  "tol_prec": 0.0,
+  "tol_rec": 0.0,
+  "region_recall": 0.0,
+  "false_regions_per_img": 0.0
+ },
+ "at_tuned": {
+  "iou": 0.0,
+  "f1": 0.0,
+  "prec": 0.0,
+  "rec": 0.0,
+  "tol_f1": 0.0,
+  "tol_prec": 0.0,
+  "tol_rec": 0.0,
+  "region_recall": 0.0,
+  "false_regions_per_img": 0.0
+ }
+}

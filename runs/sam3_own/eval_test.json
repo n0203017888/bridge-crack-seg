@@ -1,0 +1,28 @@
+{
+ "ckpt": "runs\\sam3_own\\best.pt",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.7,
+ "at_0_5": {
+  "iou": 0.2194,
+  "f1": 0.3598,
+  "prec": 0.3842,
+  "rec": 0.3383,
+  "tol_f1": 0.5185,
+  "tol_prec": 0.4465,
+  "tol_rec": 0.6181,
+  "region_recall": 0.7725,
+  "false_regions_per_img": 4.9535
+ },
+ "at_tuned": {
+  "iou": 0.21,
+  "f1": 0.3471,
+  "prec": 0.4141,
+  "rec": 0.2988,
+  "tol_f1": 0.5205,
+  "tol_prec": 0.4736,
+  "tol_rec": 0.5777,
+  "region_recall": 0.7382,
+  "false_regions_per_img": 4.3023
+ }
+}

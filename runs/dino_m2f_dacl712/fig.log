@@ -1,0 +1,9 @@
+  100/679
+  200/679
+  300/679
+  400/679
+  500/679
+  600/679
+396 crack + 283 false-alarm figures -> C:\itri_bridge_crack\runs\figs\dino_m2f_dacl712_tta_test
+  crack images: F1 = 0: 55   0 < F1 < 0.3: 18   0.3-0.6: 41   >= 0.6: 282
+  region counts match eval_tta.json: 679/679

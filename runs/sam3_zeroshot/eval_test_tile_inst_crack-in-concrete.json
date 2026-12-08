@@ -1,0 +1,42 @@
+{
+ "model": "facebook/sam3",
+ "prompt": "crack in concrete",
+ "mode": "tile",
+ "head": "inst",
+ "split": "test",
+ "n": 86,
+ "thr_from_ft_val": 0.5,
+ "ft_val_tol_f1": {
+  "0.1": 0.0509,
+  "0.2": 0.2218,
+  "0.3": 0.3464,
+  "0.4": 0.4605,
+  "0.5": 0.4634,
+  "0.6": 0.4388,
+  "0.7": 0.2824,
+  "0.8": 0.0029,
+  "0.9": 0.0
+ },
+ "at_0_5": {
+  "iou": 0.0961,
+  "f1": 0.1754,
+  "prec": 0.2265,
+  "rec": 0.1431,
+  "tol_f1": 0.2997,
+  "tol_prec": 0.2396,
+  "tol_rec": 0.4,
+  "region_recall": 0.3691,
+  "false_regions_per_img": 3.5465
+ },
+ "at_tuned": {
+  "iou": 0.0961,
+  "f1": 0.1754,
+  "prec": 0.2265,
+  "rec": 0.1431,
+  "tol_f1": 0.2997,
+  "tol_prec": 0.2396,
+  "tol_rec": 0.4,
+  "region_recall": 0.3691,
+  "false_regions_per_img": 3.5465
+ }
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誤報審查</title>
+<style>
+:root {
+  --bg: #f4f3ef; --panel: #ffffff; --ink: #1d1d1b; --muted: #66655f; --line: #dcdad3; --soft: #ecebe6;
+  --accent: #2f5d8a; --crack: #1f7a45; --not: #a83a3a; --unsure: #9a6d10; --none: #cfcdc5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #201f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3935; --soft: #2a2926;
+    --accent: #7fb0e0; --crack: #4cc17f; --not: #e07070; --unsure: #e0b050; --none: #4a4945;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #201f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3935; --soft: #2a2926;
+  --accent: #7fb0e0; --crack: #4cc17f; --not: #e07070; --unsure: #e0b050; --none: #4a4945;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+h1 { font-size: 18px; margin: 0; }
+.sub { color: var(--muted); font-size: 13px; }
+.stats b { font-variant-numeric: tabular-nums; }
+.stats .c { color: var(--crack); } .stats .n { color: var(--not); } .stats .u { color: var(--unsure); }
+.tools { margin-left: auto; }
+select, button, .filebtn { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover, .filebtn:hover { border-color: var(--accent); }
+.filebtn input { display: none; }
+#map { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--soft); }
+#map i { width: 10px; height: 10px; border-radius: 2px; background: var(--none); cursor: pointer; }
+#map i.crack { background: var(--crack); } #map i.not { background: var(--not); } #map i.unsure { background: var(--unsure); }
+#map i.dim { opacity: .25; } #map i.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+main { padding: 12px 16px 40px; max-width: 1800px; margin: 0 auto; }
+.info { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; }
+.info .id { font-size: 20px; font-weight: 700; }
+.chip { font-size: 13px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; background: var(--panel); }
+.chip.warn { border-color: var(--unsure); color: var(--unsure); }
+.chip.link { border-color: var(--accent); color: var(--accent); }
+.views { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr); gap: 12px; align-items: start; }
+@media (max-width: 1100px) { .views { grid-template-columns: 1fr 1fr; } .views .ctx { grid-column: 1 / -1; max-width: 520px; } }
+@media (max-width: 640px) { .views { grid-template-columns: 1fr; } }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ctxwrap { position: relative; }
+.ctxwrap .box { position: absolute; border: 2px solid #ff2a2a; box-shadow: 0 0 0 1px #fff; border-radius: 2px; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; white-space: nowrap; }
+.legend s { display: inline-block; width: 14px; height: 4px; border-radius: 1px; }
+.decide { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.dbtn { font-size: 16px; padding: 8px 18px; border-width: 2px; }
+.dbtn.crack { border-color: var(--crack); } .dbtn.not { border-color: var(--not); } .dbtn.unsure { border-color: var(--unsure); }
+.dbtn.on.crack { background: var(--crack); color: #fff; } .dbtn.on.not { background: var(--not); color: #fff; } .dbtn.on.unsure { background: var(--unsure); color: #fff; }
+.reasons { margin-top: 10px; display: none; }
+.reasons.show { display: flex; }
+.reasons button.on { background: var(--not); color: #fff; border-color: var(--not); }
+textarea { width: 100%; margin-top: 10px; min-height: 52px; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.nav { margin-top: 10px; }
+.nav .pos { color: var(--muted); font-variant-numeric: tabular-nums; }
+.help { color: var(--muted); font-size: 13px; }
+.empty { padding: 40px; text-align: center; color: var(--muted); }
+#warn { display: none; background: #fff3cd; color: #6b4e00; padding: 6px 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="warn"></div>
+<header>
+  <div class="row">
+    <h1>誤報審查</h1>
+    <span class="sub" id="sub"></span>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <span class="stats" id="stats"></span>
+    <span class="row tools">
+      <label>篩選 <select id="filter">
+        <option value="all">全部</option><option value="todo">未審</option>
+        <option value="crack">是裂縫</option><option value="not">不是裂縫</option><option value="unsure">不確定</option>
+      </select></label>
+      <label>排序 <select id="sort"><option value="name">依圖片編號</option><option value="area">依面積(大到小)</option></select></label>
+      <button id="expJson" title="供之後重新計算成績">匯出 JSON</button>
+      <button id="expCsv" title="可用 Excel 開啟">匯出 CSV</button>
+      <label class="filebtn">匯入 JSON<input type="file" id="imp" accept=".json,application/json"></label>
+    </span>
+  </div>
+</header>
+<nav id="map" aria-label="所有區塊"></nav>
+<main id="main"></main>
+
+<script>
+const DATA = /*__DATA__*/null;
+const MODEL_NAME = { sam3_dacl: 'SAM 3 微調版(dacl10k)', convnext_dacl: 'ConvNeXt(dacl10k)', nnunet_dacl: 'nnU-Net(dacl10k)', sam3_zs_concrete: 'SAM 3 zero-shot' };
+const ZONE = { other: '不在任何標註上', spalling: '落在剝落標註上', rebar_rust: '落在鋼筋鏽蝕標註上', honeycomb: '落在蜂窩標註上' };
+const DEC = { crack: '是裂縫(漏標)', not: '不是裂縫', unsure: '不確定' };
+const REASONS = ['模板縫 / 施工縫', '構件邊緣 / 轉角', '陰影 / 明暗交界', '水漬 / 污漬 / 白華', '其他損傷(剝落、鏽蝕等)', '管線 / 附屬物', '其他'];
+const KEY = 'fp_review_' + DATA.meta.tag;
+const items = DATA.items;
+const byId = Object.fromEntries(items.map(it => [it.id, it]));
+let state = { dec: {}, auto: true, cur: null, filter: 'all', sort: 'name' };
+let storageOk = true;
+
+function warn(msg) { const w = document.getElementById('warn'); w.textContent = msg; w.style.display = 'block'; }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) Object.assign(state, s); }
+  catch (e) { storageOk = false; warn('這個瀏覽器無法保存審查結果,關閉前請先「匯出 JSON」。'); }
+}
+function save() {
+  if (!storageOk) return;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { storageOk = false; warn('這個瀏覽器無法保存審查結果,關閉前請先「匯出 JSON」。'); }
+}
+function list() { const a = items.slice(); if (state.sort === 'area') a.sort((x, y) => y.area - x.area); return a; }
+function decOf(id) { const d = state.dec[id]; return d && d.v ? d.v : null; }
+function matches(it) { const v = decOf(it.id); return state.filter === 'all' || (state.filter === 'todo' ? !v : v === state.filter); }
+function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+function fmt(n) { return n.toLocaleString('en-US'); }
+
+function go(step) {
+  const L = list(); let i = L.findIndex(it => it.id === state.cur);
+  for (let k = i + step; k >= 0 && k < L.length; k += step) { if (matches(L[k])) { state.cur = L[k].id; save(); render(); window.scrollTo(0, 0); return; } }
+}
+function decide(v) {
+  const d = state.dec[state.cur] || (state.dec[state.cur] = {});
+  d.v = v; d.t = new Date().toISOString(); if (v !== 'not') delete d.reason;
+  save();
+  if (state.auto && v !== 'not') { const before = state.cur; go(1); if (state.cur === before) render(); } else render();
+}
+function setReason(r) {
+  const d = state.dec[state.cur] || (state.dec[state.cur] = { v: 'not' });
+  d.v = 'not'; d.reason = d.reason === r ? undefined : r; d.t = new Date().toISOString();
+  save();
+  if (state.auto && d.reason) { const before = state.cur; go(1); if (state.cur === before) render(); } else render();
+}
+function clearDec() { delete state.dec[state.cur]; save(); render(); }
+
+function renderHeader() {
+  const m = DATA.meta;
+  document.getElementById('sub').textContent =
+    `${MODEL_NAME[m.tag] || m.tag} · 閾值 ${m.thr} · 預測距離任何裂縫標註超過 ${m.far_px} px 的區塊(相距 ${m.merge_px} px 內的碎片合併為一筆)· ${items.length} 筆,來自 ${m.n_images_with_items} / ${m.n_images} 張`;
+  let c = 0, n = 0, u = 0;
+  for (const it of items) { const v = decOf(it.id); if (v === 'crack') c++; else if (v === 'not') n++; else if (v === 'unsure') u++; }
+  document.getElementById('stats').innerHTML =
+    `已審 <b>${c + n + u}</b> / ${items.length} · <span class="c">是裂縫 <b>${c}</b></span> · <span class="n">不是裂縫 <b>${n}</b></span> · <span class="u">不確定 <b>${u}</b></span>`;
+  document.getElementById('filter').value = state.filter;
+  document.getElementById('sort').value = state.sort;
+}
+function renderMap() {
+  document.getElementById('map').innerHTML = list().map(it => {
+    const v = decOf(it.id) || '';
+    return `<i class="${v}${matches(it) ? '' : ' dim'}${it.id === state.cur ? ' cur' : ''}" data-id="${it.id}" title="${it.id}${v ? ' · ' + DEC[v] : ''}"></i>`;
+  }).join('');
+}
+function render() {
+  renderHeader();
+  const L = list(), F = L.filter(matches);
+  if (!byId[state.cur]) state.cur = F.length ? F[0].id : null;   // a just-reviewed item stays on screen even if it no longer matches the filter
+  renderMap();
+  const main = document.getElementById('main');
+  if (!state.cur) { main.innerHTML = '<div class="empty">沒有符合篩選條件的區塊。</div>'; return; }
+  const it = byId[state.cur], d = state.dec[it.id] || {}, v = d.v || null;
+  const pos = F.findIndex(x => x.id === it.id) + 1 || '—';
+  let [x0, y0, x1, y1] = it.box; const mw = 0.03;
+  if (x1 - x0 < mw) { const cx = (x0 + x1) / 2; x0 = cx - mw / 2; x1 = cx + mw / 2; }
+  if (y1 - y0 < mw) { const cy = (y0 + y1) / 2; y0 = cy - mw / 2; y1 = cy + mw / 2; }
+  const raw = `img/${it.id}_raw.jpg`, ovl = `img/${it.id}_ovl.jpg`;
+  main.innerHTML = `
+    <div class="info">
+      <span class="id">${esc(it.name)}</span>
+      <span>本圖第 ${it.k} / ${it.k_of} 筆</span>
+      <span class="chip ${it.zone === 'other' ? '' : 'warn'}">${ZONE[it.zone]}</span>
+      ${it.extends ? '<span class="chip link">與已標註裂縫的預測相連</span>' : ''}
+      <span class="chip">預測面積 ${fmt(it.area)} px · 平均機率 ${it.mean_prob.toFixed(2)}</span>
+      <span class="chip">裁切 ${it.crop_px[0]}×${it.crop_px[1]}(原圖 ${it.img_px[0]}×${it.img_px[1]})</span>
+    </div>
+    <div class="views">
+      <figure class="ctx"><div class="ctxwrap"><img src="img/${esc(it.name)}_ctx.jpg" alt="整張照片">
+        <div class="box" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%"></div></div>
+        <figcaption>整張照片,紅框是這筆區塊的位置</figcaption></figure>
+      <figure><a href="${raw}" target="_blank"><img src="${raw}" alt="原圖放大"></a><figcaption>原圖放大(點圖開啟原尺寸)</figcaption></figure>
+      <figure><a href="${ovl}" target="_blank"><img src="${ovl}" alt="疊上預測與標註"></a>
+        <figcaption class="legend">
+          <span><s style="background:#ff0000"></s>這筆預測</span><span><s style="background:#ffe600"></s>其他預測</span>
+          <span><s style="background:#00dc00"></s>裂縫標註</span><span><s style="background:#00a0ff"></s>剝落</span>
+          <span><s style="background:#ff8c00"></s>鋼筋鏽蝕</span><span><s style="background:#ff00ff"></s>蜂窩</span>
+        </figcaption></figure>
+    </div>
+    <section class="decide">
+      <div class="row">
+        ${['crack', 'not', 'unsure'].map((k, i) => `<button class="dbtn ${k}${v === k ? ' on' : ''}" data-dec="${k}">${i + 1} ${DEC[k]}</button>`).join('')}
+        ${v ? '<button id="clear">清除判斷</button>' : ''}
+        <label class="help"><input type="checkbox" id="auto" ${state.auto ? 'checked' : ''}> 判斷後自動跳到下一筆</label>
+      </div>
+      <div class="reasons row ${v === 'not' ? 'show' : ''}">
+        <span class="help">誤報原因(可不選):</span>
+        ${REASONS.map(r => `<button data-reason="${esc(r)}" class="${d.reason === r ? 'on' : ''}">${esc(r)}</button>`).join('')}
+      </div>
+      <textarea id="note" placeholder="備註(例如:主管意見、需要現場確認)">${esc(d.note || '')}</textarea>
+    </section>
+    <div class="row nav">
+      <button id="prev">← 上一筆</button><span class="pos">${pos} / ${F.length}</span><button id="next">下一筆 →</button>
+      <span class="help">快捷鍵:1 是裂縫 · 2 不是裂縫 · 3 不確定 · ← → 切換 · 結果自動存在這個瀏覽器,也可匯出備份</span>
+    </div>`;
+  main.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => decide(b.dataset.dec));
+  main.querySelectorAll('[data-reason]').forEach(b => b.onclick = () => setReason(b.dataset.reason));
+  const cl = document.getElementById('clear'); if (cl) cl.onclick = clearDec;
+  document.getElementById('auto').onchange = e => { state.auto = e.target.checked; save(); };
+  document.getElementById('prev').onclick = () => go(-1);
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('note').oninput = e => {
+    const dd = state.dec[it.id] || (state.dec[it.id] = {}); dd.note = e.target.value; save();
+  };
+}
+
+function stamp() { const t = new Date(), p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}`; }
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function rows() {
+  return items.map(it => { const d = state.dec[it.id] || {};
+    return { id: it.id, name: it.name, decision: d.v || null, reason: d.reason || null, note: d.note || '', time: d.t || null,
+             area: it.area, mean_prob: it.mean_prob, zone: it.zone, extends: it.extends }; });
+}
+document.getElementById('expJson').onclick = () =>
+  download(`fp_review_${DATA.meta.tag}_${stamp()}.json`, JSON.stringify({ meta: DATA.meta, exported: new Date().toISOString(), decisions: rows() }, null, 1), 'application/json');
+document.getElementById('expCsv').onclick = () => {
+  const q = s => `"${String(s == null ? '' : s).replace(/"/g, '""')}"`;
+  const head = ['區塊', '圖片', '判斷', '誤報原因', '備註', '面積px', '平均機率', '位置', '與已標註裂縫相連'];
+  const body = rows().map(r => [r.id, r.name, r.decision ? DEC[r.decision] : '', r.reason, r.note, r.area, r.mean_prob, ZONE[r.zone], r.extends ? '是' : '否'].map(q).join(','));
+  download(`fp_review_${DATA.meta.tag}_${stamp()}.csv`, '﻿' + [head.map(q).join(','), ...body].join('\r\n'), 'text/csv');
+};
+document.getElementById('imp').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result); let n = 0;
+      for (const x of obj.decisions || []) {
+        if (!byId[x.id] || (!x.decision && !x.note)) continue;
+        state.dec[x.id] = { v: x.decision || undefined, reason: x.reason || undefined, note: x.note || '', t: x.time || undefined }; n++;
+      }
+      save(); render(); alert(`已匯入 ${n} 筆判斷。`);
+    } catch (err) { alert('無法讀取這個檔案:' + err.message); }
+    e.target.value = '';
+  };
+  r.readAsText(f, 'utf-8');
+};
+document.getElementById('filter').onchange = e => {
+  state.filter = e.target.value;
+  if (!byId[state.cur] || !matches(byId[state.cur])) { const F = list().filter(matches); state.cur = F.length ? F[0].id : null; }
+  save(); render();
+};
+document.getElementById('sort').onchange = e => { state.sort = e.target.value; save(); render(); };
+document.getElementById('map').onclick = e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+  state.cur = id; save(); render(); window.scrollTo(0, 0);
+};
+document.addEventListener('keydown', e => {
+  if (/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '1') decide('crack'); else if (e.key === '2') decide('not'); else if (e.key === '3') decide('unsure');
+  else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else return;
+  e.preventDefault();
+});
+load(); render();
+</script>
+</body>
+</html>

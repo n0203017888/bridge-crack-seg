@@ -1,0 +1,117 @@
+[
+ {
+  "epoch": 1,
+  "loss": 0.4798857367465971,
+  "sec": 1004,
+  "vram_gb": 11.8
+ },
+ {
+  "epoch": 2,
+  "loss": 0.42265572302256865,
+  "sec": 992,
+  "vram_gb": 11.8,
+  "val_sec": 856,
+  "val_thr": 0.5,
+  "val_iou": 0.316,
+  "val_f1": 0.4803,
+  "val_prec": 0.5116,
+  "val_rec": 0.4526,
+  "val_tol_f1": 0.6039,
+  "val_tol_prec": 0.5865,
+  "val_tol_rec": 0.6223,
+  "val_region_recall": 0.7574,
+  "val_false_regions_per_img": 0.8837
+ },
+ {
+  "epoch": 3,
+  "loss": 0.40798206135296883,
+  "sec": 993,
+  "vram_gb": 11.8
+ },
+ {
+  "epoch": 4,
+  "loss": 0.40097823453545184,
+  "sec": 992,
+  "vram_gb": 11.8,
+  "val_sec": 851,
+  "val_thr": 0.8,
+  "val_iou": 0.3259,
+  "val_f1": 0.4916,
+  "val_prec": 0.6525,
+  "val_rec": 0.3943,
+  "val_tol_f1": 0.6599,
+  "val_tol_prec": 0.7133,
+  "val_tol_rec": 0.6139,
+  "val_region_recall": 0.7628,
+  "val_false_regions_per_img": 0.7042
+ },
+ {
+  "epoch": 5,
+  "loss": 0.3623361870426452,
+  "sec": 992,
+  "vram_gb": 11.8
+ },
+ {
+  "epoch": 6,
+  "loss": 0.344083747592483,
+  "sec": 993,
+  "vram_gb": 11.8,
+  "val_sec": 855,
+  "val_thr": 0.8,
+  "val_iou": 0.3539,
+  "val_f1": 0.5228,
+  "val_prec": 0.629,
+  "val_rec": 0.4473,
+  "val_tol_f1": 0.663,
+  "val_tol_prec": 0.7148,
+  "val_tol_rec": 0.6182,
+  "val_region_recall": 0.7385,
+  "val_false_regions_per_img": 0.6296
+ },
+ {
+  "epoch": 7,
+  "loss": 0.34058017972309607,
+  "sec": 993,
+  "vram_gb": 11.8
+ },
+ {
+  "epoch": 8,
+  "loss": 0.3342989787783202,
+  "sec": 992,
+  "vram_gb": 11.8,
+  "val_sec": 857,
+  "val_thr": 0.7,
+  "val_iou": 0.379,
+  "val_f1": 0.5497,
+  "val_prec": 0.6138,
+  "val_rec": 0.4977,
+  "val_tol_f1": 0.686,
+  "val_tol_prec": 0.7128,
+  "val_tol_rec": 0.6611,
+  "val_region_recall": 0.7601,
+  "val_false_regions_per_img": 0.5777
+ },
+ {
+  "epoch": 9,
+  "loss": 0.3386438681239379,
+  "sec": 992,
+  "vram_gb": 11.8
+ },
+ {
+  "epoch": 10,
+  "loss": 0.33886982698515444,
+  "sec": 993,
+  "vram_gb": 11.8,
+  "val_sec": 871,
+  "val_thr": 0.7,
+  "val_iou": 0.382,
+  "val_f1": 0.5529,
+  "val_prec": 0.6086,
+  "val_rec": 0.5064,
+  "val_tol_f1": 0.6879,
+  "val_tol_prec": 0.7099,
+  "val_tol_rec": 0.6672,
+  "val_region_recall": 0.7655,
+  "val_false_regions_per_img": 0.5588
+ }
+]

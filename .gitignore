@@ -1,0 +1,38 @@
+# ---- 資料(不上傳) ----
+# dacl10k 原始與轉換後資料,可依 README 重新下載
+public_data/
+# 自有橋梁照片(非公開)
+bridge_crack_172/
+# nnU-Net 轉換後資料與結果
+nnunet/
+# 誤報檢視頁面(含照片裁切)
+review/
+*.zip
+
+# ---- 環境與暫存 ----
+.venv*/
+__pycache__/
+*.pyc
+.claude/
+
+# ---- 模型權重與預測圖 ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+
+# ---- 已過時的文件 ----
+deploy/SERVER_TASKS.md
+
+# ---- runs/:只保留數據(JSON / log / CSV)和 5 張範例圖 ----
+runs/**
+!runs/**/
+!runs/**/*.json
+!runs/**/*.log
+!runs/**/*.csv
+runs/figs/**
+!runs/figs/
+!runs/figs/uf6_test_samples/
+!runs/figs/uf6_test_samples/**

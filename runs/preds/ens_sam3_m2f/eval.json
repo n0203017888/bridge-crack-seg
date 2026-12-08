@@ -1,0 +1,119 @@
+{
+ "tags": [
+  "sam3_dacl",
+  "dino_m2f"
+ ],
+ "n": 172,
+ "at_0_5": {
+  "iou": 0.2508,
+  "f1": 0.401,
+  "prec": 0.4692,
+  "rec": 0.3502,
+  "tol_f1": 0.5485,
+  "tol_prec": 0.6326,
+  "tol_rec": 0.4841,
+  "region_recall": 0.5266,
+  "false_regions_per_img": 1.814
+ },
+ "sweep": {
+  "0.1": {
+   "iou": 0.2003,
+   "f1": 0.3338,
+   "prec": 0.2344,
+   "rec": 0.5792,
+   "tol_f1": 0.4584,
+   "tol_prec": 0.3354,
+   "tol_rec": 0.7236,
+   "region_recall": 0.8225,
+   "false_regions_per_img": 12.4128
+  },
+  "0.2": {
+   "iou": 0.2406,
+   "f1": 0.3879,
+   "prec": 0.3206,
+   "rec": 0.491,
+   "tol_f1": 0.5278,
+   "tol_prec": 0.4512,
+   "tol_rec": 0.6356,
+   "region_recall": 0.7298,
+   "false_regions_per_img": 5.4826
+  },
+  "0.3": {
+   "iou": 0.2541,
+   "f1": 0.4053,
+   "prec": 0.3848,
+   "rec": 0.428,
+   "tol_f1": 0.5506,
+   "tol_prec": 0.5329,
+   "tol_rec": 0.5696,
+   "region_recall": 0.6469,
+   "false_regions_per_img": 3.0756
+  },
+  "0.4": {
+   "iou": 0.2522,
+   "f1": 0.4028,
+   "prec": 0.4225,
+   "rec": 0.3848,
+   "tol_f1": 0.548,
+   "tol_prec": 0.5781,
+   "tol_rec": 0.5209,
+   "region_recall": 0.57,
+   "false_regions_per_img": 2.5407
+  },
+  "0.5": {
+   "iou": 0.2508,
+   "f1": 0.401,
+   "prec": 0.4692,
+   "rec": 0.3502,
+   "tol_f1": 0.5485,
+   "tol_prec": 0.6326,
+   "tol_rec": 0.4841,
+   "region_recall": 0.5266,
+   "false_regions_per_img": 1.814
+  },
+  "0.6": {
+   "iou": 0.2431,
+   "f1": 0.3912,
+   "prec": 0.5105,
+   "rec": 0.3171,
+   "tol_f1": 0.5409,
+   "tol_prec": 0.6759,
+   "tol_rec": 0.4509,
+   "region_recall": 0.4931,
+   "false_regions_per_img": 1.2965
+  },
+  "0.7": {
+   "iou": 0.2265,
+   "f1": 0.3694,
+   "prec": 0.559,
+   "rec": 0.2758,
+   "tol_f1": 0.5207,
+   "tol_prec": 0.7244,
+   "tol_rec": 0.4064,
+   "region_recall": 0.4576,
+   "false_regions_per_img": 1.0698
+  },
+  "0.8": {
+   "iou": 0.1941,
+   "f1": 0.3251,
+   "prec": 0.629,
+   "rec": 0.2192,
+   "tol_f1": 0.4781,
+   "tol_prec": 0.7884,
+   "tol_rec": 0.3431,
+   "region_recall": 0.3767,
+   "false_regions_per_img": 0.6628
+  },
+  "0.9": {
+   "iou": 0.1308,
+   "f1": 0.2314,
+   "prec": 0.7505,
+   "rec": 0.1368,
+   "tol_f1": 0.3877,
+   "tol_prec": 0.8621,
+   "tol_rec": 0.2501,
+   "region_recall": 0.2959,
+   "false_regions_per_img": 0.4186
+  }
+ }
+}
