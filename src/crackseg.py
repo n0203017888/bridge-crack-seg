@@ -242,12 +242,18 @@ def seed_worker(i):
 
 def be_polite(vram_gb):
     """Keep the desktop usable while training: low CPU priority, few CPU threads, hard VRAM cap."""
-    import ctypes
-    from ctypes import wintypes
-    k32 = ctypes.WinDLL('kernel32', use_last_error=True)
-    k32.GetCurrentProcess.restype = wintypes.HANDLE
-    k32.SetPriorityClass.argtypes = [wintypes.HANDLE, wintypes.DWORD]
-    k32.SetPriorityClass(k32.GetCurrentProcess(), 0x00004000)  # BELOW_NORMAL, inherited by workers
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL('kernel32', use_last_error=True)
+        k32.GetCurrentProcess.restype = wintypes.HANDLE
+        k32.SetPriorityClass.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        k32.SetPriorityClass(k32.GetCurrentProcess(), 0x00004000)  # BELOW_NORMAL, inherited by workers
+    else:
+        try:
+            os.nice(10)                                             # Linux / macOS: lower priority, inherited by workers
+        except OSError:
+            pass
     torch.set_num_threads(4)
     assert torch.cuda.is_available(), 'CUDA GPU not available - refusing to train on CPU'
     total = torch.cuda.get_device_properties(0).total_memory / 2**30
